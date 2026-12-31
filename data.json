@@ -1,0 +1,33 @@
+{
+  "currency": "INR",
+  "updated": "2027-01-01",
+  "entries": [
+    {
+      "id": "2027-01-01-1",
+      "date": "2027-01-01",
+      "title": "Bajaj EMI",
+      "category": "EMI",
+      "amount": 6900,
+      "status": "due",
+      "note": "Bajaj Finserv EMI"
+    },
+    {
+      "id": "2027-01-01-2",
+      "date": "2027-01-01",
+      "title": "Amazon Pay Later",
+      "category": "Bill",
+      "amount": 2618,
+      "status": "due",
+      "note": "Amazon Pay Later bill 1"
+    },
+    {
+      "id": "2027-01-01-3",
+      "date": "2027-01-01",
+      "title": "Amazon Pay Later",
+      "category": "Bill",
+      "amount": 2078,
+      "status": "due",
+      "note": "Amazon Pay Later bill 2"
+    }
+  ]
+}

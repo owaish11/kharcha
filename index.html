@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kharcha — mera kharcha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070b;
+    --card:rgba(255,255,255,.045);
+    --card-2:rgba(255,255,255,.03);
+    --line:rgba(255,255,255,.08);
+    --text:#f4f5f8;
+    --muted:#8b8d9b;
+    --gold:#f7c948;
+    --gold-2:#f0932b;
+    --mint:#22d39a;
+    --red:#ff6b7a;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(247,201,72,.16), transparent 62%),
+      radial-gradient(700px 460px at 96% 4%, rgba(34,211,154,.12), transparent 60%),
+      radial-gradient(800px 600px at 50% 108%, rgba(124,92,255,.13), transparent 65%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    min-height:100vh;
+    padding:22px 18px calc(38px + env(safe-area-inset-bottom));
+    max-width:520px;
+    margin:0 auto;
+    -webkit-font-smoothing:antialiased;
+  }
+  header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(145deg,var(--gold),var(--gold-2));
+    display:grid;place-items:center;color:#1a1200;font-weight:800;font-size:17px;
+    box-shadow:0 8px 24px rgba(247,201,72,.28);
+  }
+  .brand h1{font-size:17px;margin:0;letter-spacing:.2px;font-weight:800}
+  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+  .refresh{
+    width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--text);display:grid;place-items:center;font-size:16px;
+    cursor:pointer;transition:transform .35s ease,background .2s;
+  }
+  .refresh:active{transform:scale(.92)}
+  .refresh.spin{animation:spin .8s linear}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:26px;
+    padding:22px 20px 20px;
+    box-shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+  .hero:after{
+    content:"";position:absolute;inset:-40% -30% auto auto;width:230px;height:230px;
+    background:radial-gradient(circle,rgba(247,201,72,.35),transparent 68%);
+    filter:blur(6px);pointer-events:none;
+  }
+  .hero-label{font-size:12px;color:var(--muted);letter-spacing:.9px;text-transform:uppercase;font-weight:600}
+  .total{
+    font-size:44px;line-height:1.06;font-weight:800;letter-spacing:-1.4px;margin:8px 0 4px;
+    background:linear-gradient(120deg,#fff,#f7c948 78%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .pill{
+    font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);
+    letter-spacing:.2px;
+  }
+  .pill.due{color:#ffd166;border-color:rgba(247,201,72,.3);background:rgba(247,201,72,.1)}
+  .pill.paid{color:var(--mint);border-color:rgba(34,211,154,.3);background:rgba(34,211,154,.1)}
+
+  .months{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}
+  .months button{
+    width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);
+    color:var(--text);font-size:16px;cursor:pointer;display:grid;place-items:center;
+  }
+  .months button:disabled{opacity:.3;cursor:default}
+  .months span{font-size:13.5px;font-weight:700;letter-spacing:.4px}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 15px}
+  .stat small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:600;margin-bottom:6px}
+  .stat b{font-size:19px;font-weight:800;letter-spacing:-.3px}
+  .stat.due b{color:#ffd166}
+  .stat.paid b{color:var(--mint)}
+
+  .section-title{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+  .section-title h2{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700}
+  .section-title em{font-style:normal;font-size:11.5px;color:var(--muted)}
+
+  .list{display:flex;flex-direction:column;gap:10px}
+  .row{
+    display:flex;align-items:center;gap:13px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:14px;animation:rise .45s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  .icon{
+    width:42px;height:42px;border-radius:14px;flex:0 0 42px;display:grid;place-items:center;
+    font-size:15px;font-weight:800;color:#0b0b0f;
+    background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.62));
+  }
+  .icon.emi{background:linear-gradient(145deg,#f7c948,#f0932b)}
+  .icon.bill{background:linear-gradient(145deg,#8be0c6,#22d39a)}
+  .icon.food{background:linear-gradient(145deg,#ffb199,#ff6b7a)}
+  .icon.other{background:linear-gradient(145deg,#b9b4ff,#7c5cff);color:#0b0b0f}
+  .row .mid{flex:1;min-width:0}
+  .row .mid .t{font-size:14.5px;font-weight:700;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .mid .d{font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .right{text-align:right;flex:0 0 auto}
+  .right .amt{font-size:15px;font-weight:800;letter-spacing:-.2px}
+  .right .st{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-top:4px}
+  .st.due{color:#ffd166}
+  .st.paid{color:var(--mint)}
+
+  .empty,.error{
+    text-align:center;padding:34px 18px;border:1px dashed var(--line);border-radius:20px;color:var(--muted);font-size:13.5px;line-height:1.6;
+  }
+  .error{color:#ffb3ba;border-color:rgba(255,107,122,.35);background:rgba(255,107,122,.06)}
+
+  footer{margin-top:24px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.7}
+  footer b{color:#cfd1da;font-weight:700}
+  .skeleton{height:72px;border-radius:18px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:sh 1.2s infinite}
+  @keyframes sh{to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">₹</div>
+      <div>
+        <h1>Kharcha</h1>
+        <p>Mera hisaab</p>
+      </div>
+    </div>
+    <button class="refresh" id="refresh" aria-label="Refresh">⟳</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-label" id="heroLabel">Is mahine ka kharcha</div>
+    <div class="total" id="total">—</div>
+    <div class="hero-sub" id="heroSub"></div>
+  </section>
+
+  <div class="months">
+    <button id="prev" aria-label="Pichla mahina">‹</button>
+    <span id="monthLabel">—</span>
+    <button id="next" aria-label="Agla mahina">›</button>
+  </div>
+
+  <section class="stats">
+    <div class="stat due"><small>Baaki (due)</small><b id="dueTotal">—</b></div>
+    <div class="stat paid"><small>De diya (paid)</small><b id="paidTotal">—</b></div>
+  </section>
+
+  <div class="section-title"><h2>Entries</h2><em id="countLabel"></em></div>
+  <div class="list" id="list">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </div>
+
+  <footer>
+    Voice note bhejo — <b>"6900 Bajaj EMI"</b> — entry apne aap yahan aa jayegi.
+  </footer>
+
+<script>
+const INR = n => '₹' + Number(n || 0).toLocaleString('en-IN', {maximumFractionDigits: 2});
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CAT_ICON = {emi:'E', bill:'B', food:'F', other:'₹'};
+
+let DATA = null;
+let months = [];       // ['2027-01', ...] newest first
+let monthIdx = 0;
+
+function catClass(c){
+  const k = String(c || '').toLowerCase();
+  return ['emi','bill','food'].includes(k) ? k : 'other';
+}
+
+function fmtDate(iso){
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d)) return iso || '';
+  return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0,3) + ' ' + d.getFullYear();
+}
+
+function monthKey(iso){
+  return (iso || '').slice(0,7);
+}
+
+function render(){
+  const key = months[monthIdx];
+  const all = (DATA.entries || []).slice();
+  const inMonth = all.filter(e => monthKey(e.date) === key)
+                     .sort((a,b) => (b.date || '').localeCompare(a.date || ''));
+
+  const total = inMonth.reduce((s,e) => s + Number(e.amount || 0), 0);
+  const due = inMonth.filter(e => (e.status || 'due') !== 'paid').reduce((s,e) => s + Number(e.amount || 0), 0);
+  const paid = total - due;
+  const dueCount = inMonth.filter(e => (e.status || 'due') !== 'paid').length;
+
+  const [y,m] = key.split('-');
+  const monthName = MONTHS[Number(m)-1] + ' ' + y;
+  document.getElementById('monthLabel').textContent = monthName;
+  document.getElementById('heroLabel').textContent = 'Is mahine ka kharcha';
+  document.getElementById('total').textContent = INR(total);
+  document.getElementById('dueTotal').textContent = INR(due);
+  document.getElementById('paidTotal').textContent = INR(paid);
+  document.getElementById('countLabel').textContent = inMonth.length + (inMonth.length === 1 ? ' entry' : ' entries');
+
+  const sub = document.getElementById('heroSub');
+  sub.innerHTML = '';
+  const p1 = document.createElement('span');
+  p1.className = 'pill' + (dueCount ? ' due' : ' paid');
+  p1.textContent = dueCount ? dueCount + ' due' : 'sab paid';
+  sub.appendChild(p1);
+  if (paid > 0){
+    const p2 = document.createElement('span');
+    p2.className = 'pill paid';
+    p2.textContent = 'paid ' + INR(paid);
+    sub.appendChild(p2);
+  }
+
+  document.getElementById('prev').disabled = monthIdx >= months.length - 1;
+  document.getElementById('next').disabled = monthIdx <= 0;
+
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  if (!inMonth.length){
+    const d = document.createElement('div');
+    d.className = 'empty';
+    d.textContent = 'Is mahine koi entry nahi. Voice note bhejo, main add kar dunga.';
+    list.appendChild(d);
+    return;
+  }
+  inMonth.forEach((e, i) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.style.animationDelay = Math.min(i * 45, 320) + 'ms';
+
+    const ic = document.createElement('div');
+    ic.className = 'icon ' + catClass(e.category);
+    ic.textContent = CAT_ICON[catClass(e.category)] || '₹';
+
+    const mid = document.createElement('div');
+    mid.className = 'mid';
+    const t = document.createElement('div');
+    t.className = 't';
+    t.textContent = e.title || 'Kharcha';
+    const d = document.createElement('div');
+    d.className = 'd';
+    d.textContent = fmtDate(e.date) + (e.note ? ' · ' + e.note : '');
+    mid.appendChild(t); mid.appendChild(d);
+
+    const right = document.createElement('div');
+    right.className = 'right';
+    const amt = document.createElement('div');
+    amt.className = 'amt';
+    amt.textContent = INR(e.amount);
+    const st = document.createElement('div');
+    const isPaid = (e.status || 'due') === 'paid';
+    st.className = 'st ' + (isPaid ? 'paid' : 'due');
+    st.textContent = isPaid ? 'paid' : 'due';
+    right.appendChild(amt); right.appendChild(st);
+
+    row.appendChild(ic); row.appendChild(mid); row.appendChild(right);
+    list.appendChild(row);
+  });
+}
+
+function setupMonths(){
+  const set = new Set((DATA.entries || []).map(e => monthKey(e.date)).filter(Boolean));
+  const today = new Date();
+  set.add(today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0'));
+  months = Array.from(set).sort().reverse();
+  monthIdx = 0;
+}
+
+async function load(){
+  const btn = document.getElementById('refresh');
+  btn.classList.add('spin');
+  try{
+    const res = await fetch('data.json?v=' + Date.now(), {cache:'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    DATA = await res.json();
+    if (!DATA || !Array.isArray(DATA.entries)) throw new Error('bad data');
+    setupMonths();
+    render();
+  }catch(err){
+    const list = document.getElementById('list');
+    list.innerHTML = '';
+    const d = document.createElement('div');
+    d.className = 'error';
+    d.textContent = 'Data load nahi hua (' + err.message + '). Network check karke refresh dabao.';
+    list.appendChild(d);
+    document.getElementById('total').textContent = '—';
+  }finally{
+    setTimeout(() => btn.classList.remove('spin'), 600);
+  }
+}
+
+document.getElementById('refresh').addEventListener('click', load);
+document.getElementById('prev').addEventListener('click', () => { if (monthIdx < months.length-1){ monthIdx++; render(); } });
+document.getElementById('next').addEventListener('click', () => { if (monthIdx > 0){ monthIdx--; render(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+load();
+</script>
+</body>
+</html>
