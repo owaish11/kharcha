@@ -425,7 +425,7 @@ function render(){
     const del = document.createElement('button');
     del.className = 'del';
     del.type = 'button';
-    del.setAttribute('aria-label', 'Entry hatao');
+    del.setAttribute('aria-label', 'Entry hatao: ' + (e.title || 'Kharcha'));
     del.textContent = '×';
     del.addEventListener('click', () => removeEntry(e));
 
