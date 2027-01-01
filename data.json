@@ -28,6 +28,94 @@
       "amount": 2078,
       "status": "due",
       "note": "Amazon Pay Later bill 2"
+    },
+    {
+      "id": "2027-01-01-4",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 465,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-5",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 100,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-6",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 100,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-7",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 490,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-8",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 60,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-9",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 230,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-10",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 554,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-11",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 222,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-12",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 220,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-13",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 415,
+      "status": "paid"
+    },
+    {
+      "id": "2027-01-01-14",
+      "date": "2027-01-01",
+      "title": "Kharcha",
+      "category": "other",
+      "amount": 180,
+      "status": "paid"
     }
   ]
 }
