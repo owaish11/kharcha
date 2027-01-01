@@ -1,15 +1,15 @@
 # Kharcha — expense tracker
 
-A small phone-first expense tracker. The app reads every entry from `data.json` in this repo, so an entry can be added by editing that file and pushing it — no build step, no database.
+A small phone-first expense tracker. Entries come from two places: `data.json` in this repo (so Instinct can add them from a voice note) and the in-app form (so he can add them himself on his phone). Both are shown in the same list and the same totals.
 
 Live: https://owaish11.github.io/kharcha/
 
 ## Files
 
 - `index.html` — the whole app (HTML, CSS, JS in one file). No dependencies, no build.
-- `data.json` — the entries. This is the only file to touch when adding a kharcha.
+- `data.json` — entries added from this side. This is the file to touch when adding a kharcha from a voice note.
 
-## How to add an entry
+## Adding an entry from the repo (Instinct)
 
 Append one object to the `entries` array in `data.json`, then push to `main`:
 
@@ -32,9 +32,14 @@ Append one object to the `entries` array in `data.json`, then push to `main`:
 | `title` | what the money went on, shown in bold. |
 | `category` | `emi`, `bill`, `food` or `other`. Only changes the icon colour. |
 | `amount` | rupees, a number. No commas, no currency symbol. |
-| `status` | `due` (not paid yet) or `paid`. |
+| `status` | `due` (udhar, not paid yet) or `paid`. |
 | `note` | optional second line of detail. |
 
 Totals (month total, due, paid) are computed by the app from the entries, so never write a total into the file.
 
-The app fetches `data.json` with a cache-busting query and re-fetches whenever it comes back to the foreground, so a new entry shows up on the next open.
+## Adding and deleting in the app (his phone)
+
+- **"＋ Naya kharcha"** opens a form: amount, naam, date, and Paid / Udhar. Saved entries live in the phone's browser (`localStorage`, key `kharcha.v1`), not in `data.json`, so they stay on that phone and are not visible to anyone else.
+- **×** on a row removes it. A locally added entry is deleted outright. An entry that came from `data.json` is hidden on that phone only (its id is kept in the same localStorage key); the repo file is untouched.
+
+Both kinds of entry count towards the same totals. The app fetches `data.json` with a cache-busting query and re-fetches whenever it comes back to the foreground, so a pushed entry shows up on the next open.
